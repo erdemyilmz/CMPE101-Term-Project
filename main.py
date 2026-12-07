@@ -38,3 +38,23 @@ def drop_course(student_id, section, catalog, students, enrollments, rosters):
         enrollments[student_id].remove(section)
         rosters[section].remove(student_id)
         print("OK")
+
+
+def schedule(student_id, catalog, students, enrollments):
+    if student_id not in students:
+        print("REJECT UNKNOWN_STUDENT")
+        return
+
+    days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+    sections = enrollments[student_id]
+    credits = 0
+    meetings = []
+    for section in sections:
+        credits += catalog[section]["credits"]
+        for day, start, end in catalog[section]["hours"]:
+            meetings.append((days.index(day), start, end, section))
+
+    meetings.sort()
+    print(len(sections), "sections,", credits, "credits")
+    for day_index, start, end, section in meetings:
+        print("  " + days[day_index], start + "-" + end, section)
