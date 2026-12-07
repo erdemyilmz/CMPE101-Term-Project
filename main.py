@@ -12,3 +12,29 @@ def add_course(student_id, section, catalog, students, enrollments, rosters):
     if section in enrollments[student_id]:
         print("REJECT ALREADY_ENROLLED")
         return
+
+    reason = check_rules(student_id, section, catalog, students, enrollments)
+    if reason is not None:
+        print("REJECT", reason)
+        return
+    if len(rosters[section]) >= catalog[section]["quota"]:
+        print("REJECT FULL")
+        return
+
+
+    enrollments[student_id].append(section)
+    rosters[section].append(student_id)
+    print("OK")
+
+
+def drop_course(student_id, section, catalog, students, enrollments, rosters):
+    if student_id not in students:
+        print("REJECT UNKNOWN_STUDENT")
+    elif section not in catalog:
+        print("REJECT UNKNOWN_SECTION")
+    elif section not in enrollments[student_id]:
+        print("REJECT NOT_ENROLLED")
+    else:
+        enrollments[student_id].remove(section)
+        rosters[section].remove(student_id)
+        print("OK")
