@@ -58,3 +58,29 @@ def schedule(student_id, catalog, students, enrollments):
     print(len(sections), "sections,", credits, "credits")
     for day_index, start, end, section in meetings:
         print("  " + days[day_index], start + "-" + end, section)
+
+
+def roster(section, catalog, rosters):
+    if section not in catalog:
+        print("REJECT UNKNOWN_SECTION")
+        return
+
+    ids = rosters[section]
+    print(str(len(ids)) + "/" + str(catalog[section]["quota"]), "enrolled")
+    for student_id in ids:
+        print("  " + student_id)
+
+
+def process_commands(filename, catalog, students, enrollments, rosters):
+    with open(filename) as file:
+        for line in file:
+            parts = line.split()
+            command = parts[0]
+            if command == "ADD":
+                add_course(parts[1], parts[2], catalog, students, enrollments, rosters)
+            elif command == "DROP":
+                drop_course(parts[1], parts[2], catalog, students, enrollments, rosters)
+            elif command == "SCHEDULE":
+                schedule(parts[1], catalog, students, enrollments)
+            elif command == "ROSTER":
+                roster(parts[1], catalog, rosters)
