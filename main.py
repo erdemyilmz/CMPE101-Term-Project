@@ -84,3 +84,19 @@ def process_commands(filename, catalog, students, enrollments, rosters):
                 schedule(parts[1], catalog, students, enrollments)
             elif command == "ROSTER":
                 roster(parts[1], catalog, rosters)
+
+
+def main():
+    catalog = read_catalog(sys.argv[1])
+    students = read_students(sys.argv[2])
+    enrollments = {}
+    rosters = {}
+    for student_id in students:
+        enrollments[student_id] = []
+    for section in catalog:
+        rosters[section] = []
+    process_commands(sys.argv[3], catalog, students, enrollments, rosters)
+
+
+if _name_ == "_main_":
+    main()
