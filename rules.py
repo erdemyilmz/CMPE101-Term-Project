@@ -21,3 +21,18 @@ def read_catalog(filename):
                 "prerequisites": prerequisites
             }
     return catalog
+
+def read_students(filename):
+    students = {}
+    with open(filename) as file:
+        for line in file:
+            student_id, courses, limit = line.strip().split(";")
+            completed = []
+            if courses != "-" and courses != "":
+                completed = courses.split(",")
+            students[student_id] = {
+                "completed": completed,
+                "max_credits": int(limit)
+            }
+    return students
+
