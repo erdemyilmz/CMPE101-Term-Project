@@ -45,3 +45,9 @@ def same_course(section, current_sections, catalog):
 def is_completed(section, student, catalog):
     return catalog[section]["course"] in student["completed"]
 
+def missing_prerequisite(section, student, catalog):
+    for course in catalog[section]["prerequisites"]:
+        if course not in student["completed"]:
+            return True
+    return False
+
