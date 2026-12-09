@@ -36,3 +36,12 @@ def read_students(filename):
             }
     return students
 
+def same_course(section, current_sections, catalog):
+    for other in current_sections:
+        if other != section and catalog[other]["course"] == catalog[section]["course"]:
+            return True
+    return False
+
+def is_completed(section, student, catalog):
+    return catalog[section]["course"] in student["completed"]
+
