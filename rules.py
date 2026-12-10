@@ -64,3 +64,18 @@ def exceeds_credit_limit(section, student, current_sections, catalog):
     for other in current_sections:
         total += catalog[other]["credits"]
     return total > student["max_credits"]
+
+def check_rules(student_id, section, catalog, students, enrollments):
+    student = students[student_id]
+    current = enrollments[student_id]
+    if same_course(section, current, catalog):
+        return "SAME_COURSE"
+    if is_completed(section, student, catalog):
+        return "COMPLETED"
+    if missing_prerequisite(section, student, catalog):
+        return "PREREQ"
+    if has_conflict(section, current, catalog):
+        return "CONFLICT"
+    if exceeds_credit_limit(section, student, current, catalog):
+        return "CREDIT_LIMIT"
+    return None
