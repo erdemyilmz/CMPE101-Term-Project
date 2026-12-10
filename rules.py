@@ -59,3 +59,8 @@ def has_conflict(section, current_sections, catalog):
                     return True
     return False
 
+def exceeds_credit_limit(section, student, current_sections, catalog):
+    total = catalog[section]["credits"]
+    for other in current_sections:
+        total += catalog[other]["credits"]
+    return total > student["max_credits"]
