@@ -51,3 +51,11 @@ def missing_prerequisite(section, student, catalog):
             return True
     return False
 
+def has_conflict(section, current_sections, catalog):
+    for other in current_sections:
+        for day1, start1, end1 in catalog[other]["hours"]:
+            for day2, start2, end2 in catalog[section]["hours"]:
+                if day1 == day2 and start1 < end2 and start2 < end1:
+                    return True
+    return False
+
