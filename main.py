@@ -98,5 +98,5 @@ def main():
     process_commands(sys.argv[3], catalog, students, enrollments, rosters)
 
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     main()
